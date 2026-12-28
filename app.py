@@ -356,7 +356,10 @@ for column in [
         lambda value: f"{value:.2f}%"
     )
 
-st.table(display_table)
+st.markdown(
+    display_table.to_html(index=False, border=0),
+    unsafe_allow_html=True
+)
 
 st.caption(
     "ANN comparison metrics use the original 0.50 classification threshold."
