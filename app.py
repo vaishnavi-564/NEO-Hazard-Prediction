@@ -104,20 +104,32 @@ div.stButton > button {{
 </style>
 """, unsafe_allow_html=True)
 
+
 # ---------------- LOAD MODEL ----------------
+
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
 
 @st.cache_resource
 def load_model_files():
-    model = tf.keras.models.load_model("neo_hazard_ann.keras")
-    scaler = joblib.load("neo_scaler.pkl")
 
-    with open("neo_threshold.json", "r") as file:
+    model = tf.keras.models.load_model(
+        BASE_DIR / "neo_hazard_ann.keras",
+        compile=False
+    )
+
+    scaler = joblib.load(BASE_DIR / "neo_scaler.pkl")
+
+    with open(BASE_DIR / "neo_threshold.json", "r") as file:
         threshold = json.load(file)["threshold"]
 
     return model, scaler, threshold
 
+
 try:
     model, scaler, threshold = load_model_files()
+
 except Exception as e:
     st.error(f"Unable to load model files: {e}")
     st.stop()
