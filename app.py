@@ -115,9 +115,9 @@ BASE_DIR = Path(__file__).resolve().parent
 def load_model_files():
 
     model = tf.keras.models.load_model(
-        BASE_DIR / "neo_hazard_ann.keras",
-        compile=False
-    )
+    BASE_DIR / "neo_hazard_ann.h5",
+    compile=False
+)
 
     scaler = joblib.load(BASE_DIR / "neo_scaler.pkl")
 
